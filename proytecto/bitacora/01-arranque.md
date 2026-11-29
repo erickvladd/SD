@@ -1,4 +1,4 @@
-e# Arranque del proyecto · Equipo 5
+# Arranque del proyecto · Equipo 5
 
 **28 de noviembre de 2026 · Preparación de la propuesta**
 
