@@ -1,0 +1,15 @@
+digraph P02_piloto {
+  graph [label="P02 — Arquitectura real propuesta en F1 (piloto, no desplegado)", labelloc=t, fontname="Arial", fontsize=16, bgcolor="white", rankdir=TB, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#F1F5F9", color="#94A3B8", fontname="Arial", fontsize=12];
+  edge [color="#475569",arrowsize=.8,fontname="Arial"];
+  Usuario [label="Solicitante / agente\nNavegador"];
+  subgraph cluster_lightsail {
+    label="AWS Lightsail · us-east-1 · instancia única de 1 GiB";
+    color="#94A3B8";style="rounded,dashed";
+    Caddy [label="Caddy\nHTTPS"];
+    FastAPI [label="FastAPI\ntickets, permisos, avisos"];
+    Postgres [label="PostgreSQL\ntickets e historial",shape=cylinder];
+    Caddy -> FastAPI -> Postgres;
+  }
+  Usuario -> Caddy [label="HTTPS"];
+}
