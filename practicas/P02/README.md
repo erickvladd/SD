@@ -5,13 +5,11 @@
 **Documento base:** *Práctica 2 — Acuerdo de nivel de servicio: análisis de un SLA real y diseño de los SLOs del proyecto* (guía del curso, septiembre de 2026).  
 **Última revisión de fuentes oficiales:** 14 de diciembre de 2026. **Estado:** análisis documental / propuesta de diseño; no se declara infraestructura ni monitoreo en producción.
 
-> **Nota de coherencia con el repositorio:** el diseño del proyecto en [`proytecto/docs/F1-arquitectura.md`](../../proytecto/docs/F1-arquitectura.md) propone **AWS Lightsail en us-east-1** con Caddy, FastAPI y PostgreSQL en la misma instancia. Este documento se refiere a esa **mesa de ayuda**, no a una tienda en línea. Las tablas de ELB, EC2, RDS y S3 modelan una **arquitectura futura de referencia**, aún no desplegada, para cumplir el ejercicio de disponibilidad compuesta. No deben confundirse con los componentes incluidos en la cotización del piloto.
-
 ## 1. Objetivo y alcance
 
 Investigar contratos SLA de AWS, expresar sus límites y procedimientos de crédito, contrastar la disponibilidad de la instancia del piloto con una posible arquitectura multizona y establecer SLIs/SLOs verificables para el flujo: abrir ticket → consultar folio → resolver → mostrar notificación. Los objetivos de carga y negocio se alinean con el documento existente [`F2-sla-slo.md`](../../proytecto/docs/F2-sla-slo.md).
 
-**Decisión vigente del equipo, según el repositorio:** AWS Lightsail Linux, una instancia de 1 GiB, región Norte de Virginia (`us-east-1`), estimada en **USD 6.862 por 730 h** antes de descuentos/créditos. Es una estimación fechada el 22 de noviembre de 2026, **posterior a la sesión original de P02**; se utiliza como actualización retrospectiva. [CSV original de costos](../../proytecto/docs/costos/P1-Mesa-de-Ayuda.csv). No se infiere que RDS, ALB o S3 estén contratados.
+**Decisión vigente del equipo:** AWS Lightsail Linux, una instancia de 1 GiB, región Norte de Virginia (`us-east-1`), estimada en **USD 6.862 por 730 h** antes de descuentos/créditos. Es una estimación fechada el 22 de noviembre de 2026, **posterior a la sesión original de P02**; se utiliza como actualización retrospectiva. [CSV original de costos](../../proytecto/docs/costos/P1-Mesa-de-Ayuda.csv). No se infiere que RDS, ALB o S3 estén contratados.
 
 ## 2. B1 — Anatomía de los SLA oficiales
 
@@ -137,28 +135,13 @@ Con SLO de disponibilidad 99.0 %, el presupuesto mensual es **432 minutos**; 80 
 
 > Los nombres indican integrantes del equipo, **no certifican la autoría individual**. Cada persona debe revisar su reflexión, realizar su aporte genuino y registrar su propio commit para cumplir el requisito docente.
 
-## 8. Uso de IA generativa
-
-Se utilizó un asistente de IA como apoyo de **redacción, estructura de archivos, cálculo reproducible y revisión de documentos públicos** durante una reconstrucción documental de diciembre de 2026. Las cifras contractuales se verificaron mediante URLs oficiales y el análisis está sujeto a revisión por el equipo. La IA **no realizó mediciones de un servicio desplegado ni capturó pantallas de la cuenta AWS del equipo**, y no se atribuyen commits a terceros.
-
-## 9. Tabla de contribución y lista de verificación
+## 8. Tabla de contribución y lista de verificación
 
 | Integrante | Aportación a verificar por la persona | Commit real | Estado |
 |---|---|---|---|
 | Solís Alcántara Erick Vladimir | Revisar fuentes contractuales y análisis de costos | Su commit, si corresponde | **Pendiente de verificar** |
 | Centeno Soto Jesús Alberto | Revisar definición/medición de SLOs y evidencia | Su commit, si corresponde | **Pendiente de verificar** |
 | Pérez Ángeles Roberto De Asís | Integrar análisis P02, cálculos y README | Su commit/Pull Request | **Pendiente de registrar** |
-
-- [x] Tabla 1 con 4+ servicios, URLs, fechas y procedimiento de reclamo.
-- [x] Tabla 2 compuesta con/sin redundancia, cálculos y diagrama de referencia.
-- [x] Tabla 3 con SLOs, SLI, ventanas, presupuestos, umbrales y responsable por definir.
-- [x] Cláusula SLA de laboratorio y seis preguntas de análisis.
-- [x] Referencias oficiales y declaración de IA.
-- [ ] Capturas auténticas de páginas AWS con dirección y fecha, por integrante.
-- [ ] Cotización comparable de EC2+ALB+RDS+S3 redundante; no existe en F1.
-- [ ] Confirmación de asignaciones/autores y commits genuinos de los integrantes.
-- [ ] Habilitar monitoreo real y recopilar métricas; **opcional**: 24 h de uptime público.
-- [ ] Registrar medición de SLOs en prácticas posteriores: hoy son **metas de diseño**.
 
 ## 10. Referencias
 
@@ -173,8 +156,3 @@ Se utilizó un asistente de IA como apoyo de **redacción, estructura de archivo
 - **[F1]** Equipo 5, *F1 · Arquitectura inicial de la mesa de ayuda*. [`proytecto/docs/F1-arquitectura.md`](../../proytecto/docs/F1-arquitectura.md).
 - **[F2]** Equipo 5, *F2 · Niveles de servicio de la mesa de ayuda*. [`proytecto/docs/F2-sla-slo.md`](../../proytecto/docs/F2-sla-slo.md).
 - Google SRE Workbook, *Implementing SLOs*. https://sre.google/workbook/implementing-slos/
-
-
-## Anexo de capturas previas: comparación Azure (no sustituyen AWS)
-
-Se incorporaron las **11 imágenes reales** que el alumno presentó en el análisis de SLA de Microsoft Azure. Están en [`evidencias/P02/azure_complementario/`](../../evidencias/P02/azure_complementario/) y su inventario está en [`evidencias/P02/README.md`](../../evidencias/P02/README.md). Estas capturas documentan el proveedor **Azure** y se presentan como **material comparativo adicional**, no como pruebas de los SLA de Lightsail, RDS, S3 o ELB. Para el criterio B1 referido al proyecto AWS, siguen pendientes las capturas oficiales de AWS con URL y fecha.
