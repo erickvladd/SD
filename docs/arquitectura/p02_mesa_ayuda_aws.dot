@@ -1,0 +1,14 @@
+digraph P02_red {
+ graph [label="P02 — Arquitectura AWS multizona de referencia (NO desplegada)",labelloc=t,fontname="Arial",fontsize=16,bgcolor="white",rankdir=TB,pad=.3,nodesep=.4,ranksep=.6];
+ node [shape=box,style="rounded,filled",fillcolor="#F1F5F9",color="#94A3B8",fontname="Arial",fontsize=11];
+ edge [color="#475569",arrowsize=.8];
+ U [label="Solicitante / agente"];
+ ALB [label="Application Load Balancer\nMulti-AZ (99.99 %)",fillcolor="#DBEAFE"];
+ VM1 [label="EC2 AZ 1\nFastAPI"];
+ VM2 [label="EC2 AZ 2\nFastAPI"];
+ RDS [label="RDS PostgreSQL\nMulti-AZ (99.95 %)",shape=cylinder,fillcolor="#DCFCE7"];
+ S3 [label="S3 Standard\nadjuntos futuros (99.9 %)",shape=folder,fillcolor="#FEF3C7"];
+ U->ALB; ALB->VM1;ALB->VM2;
+ VM1->RDS;VM2->RDS;
+ VM1->S3 [style=dashed];VM2->S3 [style=dashed];
+}
