@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: mesa
+spec:
+  template:
+    metadata:
+      labels:
+        app: migrate
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: migrate
+        image: mesa-api:local
+        imagePullPolicy: Never
+        command:
+        - python
+        - services/init.py
+        envFrom:
+        - secretRef:
+            name: migration
+        resources:
+          requests:
+            cpu: 100m
+            memory: 96Mi
+          limits:
+            cpu: '1'
+            memory: 256Mi
+      volumes: []
+      restartPolicy: Never
+  backoffLimit: 3

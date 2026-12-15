@@ -1,0 +1,62 @@
+waiting for server to start.... done
+server started
+{"service":"auth"}{"service":"tickets"}{"service":"notifications"}
+{"service":"tickets"}
+[{'url': '/api/auth'}] ['/live', '/health', '/register', '/login', '/session', '/agents', '/agents/{name}']
+[{'url': '/api/tickets'}] ['/live', '/health', '/cases', '/cases/{folio}']
+[{'url': '/api/notifications'}] ['/live', '/health', '/inbox']
+{"service":"auth"}
+OK · autenticación, permisos, validación, folios, reasignación, historial, carrera de cierre, aviso único y sesión
+ES-1ACB75C29332
+OK · Chromium 390 px, registro, reporte, asignación, toma, solución, bandeja y aislamiento ES-7EE092427D83
+20 respuestas HTTP 200 {'api-8104': 10, 'api-8102': 10}
+20 respuestas HTTP 200 {'api-8102': 20}
+      folio      | delivered 
+-----------------+-----------
+ ES-F089A0F63658 | f
+(1 row)
+
+{"service":"notifications"}OK · aviso recuperado ES-F089A0F63658
+waiting for server to shut down.... done
+server stopped
+waiting for server to start.... done
+server started
+Persistencia verificada ES-1ACB75C29332
+waiting for server to start.... done
+server started
+OK · autenticación, permisos, validación, folios, reasignación, historial, carrera de cierre, aviso único y sesión
+ES-64CA12845031
+   state   | sync_state 
+-----------+------------
+ streaming | async
+(1 row)
+
+f
+h0|7
+h1|15
+0
+0
+6|5cd274b95b269b94404529ca8e88dbe7
+22|39e5fd895a2e65985feb3aeeb11aef8f
+4|953caacaa934f6c56c93421084ae7d22
+Bitmap Heap Scan on h0 history  (cost=4.16..9.50 rows=2 width=208)
+  Recheck Cond: (folio = 'ES-TEST'::text)
+  ->  Bitmap Index Scan on h0_pkey  (cost=0.00..4.16 rows=2 width=0)
+        Index Cond: (folio = 'ES-TEST'::text)
+t
+h0|7
+h1|15
+0
+0
+6|5cd274b95b269b94404529ca8e88dbe7
+22|39e5fd895a2e65985feb3aeeb11aef8f
+4|953caacaa934f6c56c93421084ae7d22
+Bitmap Heap Scan on h0 history  (cost=4.16..9.50 rows=2 width=208)
+  Recheck Cond: (folio = 'ES-TEST'::text)
+  ->  Bitmap Index Scan on h0_pkey  (cost=0.00..4.16 rows=2 width=0)
+        Index Cond: (folio = 'ES-TEST'::text)
+Comparación de las tres sumas de control correcta.
+waiting for server to shut down.... done
+server stopped
+waiting for server to shut down.... done
+server stopped
