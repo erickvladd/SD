@@ -1,0 +1,94 @@
+x-api: &api
+  build: .
+  restart: unless-stopped
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+  networks: [backend, storage]
+  healthcheck:
+    test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+    interval: 8s
+    timeout: 5s
+    retries: 6
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    networks: [storage]
+    volumes: [primary:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -h localhost"]
+      interval: 4s
+      retries: 12
+  migrate:
+    build: .
+    command: ["python","services/init.py"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?}@db/postgres
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [storage]
+  auth:
+    <<: *api
+    environment:
+      SERVICE: auth
+      DATABASE_URL: postgresql://auth:${AUTH_PASSWORD:?}@db/postgres
+  tickets: &tickets
+    <<: *api
+    environment:
+      SERVICE: tickets
+      DATABASE_URL: postgresql://tickets:${TICKETS_PASSWORD:?}@db/postgres
+  alternate: *tickets
+  notifications:
+    <<: *api
+    environment:
+      SERVICE: notifications
+      DATABASE_URL: postgresql://notifications:${NOTIFICATIONS_PASSWORD:?}@db/postgres
+  web:
+    build: {context: ., dockerfile: infra/web.Dockerfile}
+    restart: unless-stopped
+    networks: [edge,backend]
+    ports: ["127.0.0.1:8080:8080","127.0.0.1:8443:8443"]
+    volumes: [certs:/data]
+    depends_on:
+      auth: {condition: service_healthy}
+      tickets: {condition: service_healthy}
+      notifications: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/"]
+      interval: 10s
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    networks: [backend]
+    volumes: ["./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+  standby:
+    image: postgres:16
+    profiles: [replica]
+    user: postgres
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [storage]
+    volumes: [secondary:/var/lib/postgresql/data]
+    environment:
+      PGPASSWORD: ${REPLICA_PASSWORD:?}
+      PGDATA: /var/lib/postgresql/data/standby
+    entrypoint: ["/bin/bash","-ec"]
+    command:
+      - |
+        mkdir -p "$$PGDATA"
+        chmod 700 "$$PGDATA"
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          pg_basebackup -h db -U replicator -D "$$PGDATA" -R -X stream
+        fi
+        chmod 700 "$$PGDATA"
+        exec postgres -c hot_standby=on
+networks:
+  edge: {}
+  backend: {internal: true}
+  storage: {internal: true}
+volumes:
+  primary: {}
+  secondary: {}
+  certs: {}

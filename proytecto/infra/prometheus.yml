@@ -1,0 +1,6 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: mesa
+    static_configs:
+      - targets: ['auth:8000','tickets:8000','alternate:8000','notifications:8000']

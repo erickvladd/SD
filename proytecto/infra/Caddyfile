@@ -1,0 +1,41 @@
+{
+	admin off
+	skip_install_trust
+	auto_https disable_redirects
+}
+(routes) {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+	}
+	@metrics path /api/*/metrics*
+	respond @metrics 404
+	handle_path /api/auth/* {
+		reverse_proxy {$AUTH_UP:auth:8000}
+	}
+	handle_path /api/tickets/* {
+		reverse_proxy {$TICKET_UP:tickets:8000 alternate:8000} {
+			lb_policy round_robin
+			health_uri /health
+			health_interval 2s
+			health_timeout 1s
+			fail_duration 4s
+			lb_try_duration 2s
+		}
+	}
+	handle_path /api/notifications/* {
+		reverse_proxy {$NOTICE_UP:notifications:8000}
+	}
+	handle {
+		root * {$WEB_ROOT:/srv}
+		file_server
+	}
+}
+:8080 {
+	import routes
+}
+https://localhost:8443 {
+	tls internal
+	import routes
+}
